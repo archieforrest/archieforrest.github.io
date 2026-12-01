@@ -190,14 +190,27 @@
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes settle { from { transform: scale(1.08); } to { transform: scale(1); } }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  body > header { animation: fadeIn .8s ease both .9s; }
-  .hero img { animation: settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  body > header { animation: fadeIn .8s ease both calc(var(--d, 0s) + .9s); }
+  .hero img { animation: settle 2.4s cubic-bezier(.2,.7,.2,1) both var(--d, 0s); }
   .hero h1 { overflow: hidden; padding-bottom: .06em; }
-  .hero h1 span { display: inline-block; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both .25s; }
+  .hero h1 span { display: inline-block; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both calc(var(--d, 0s) + .25s); }
   .roles li { animation: fadeUp .8s ease both; }
-  .roles li:nth-child(1) { animation-delay: .9s; }
-  .roles li:nth-child(2) { animation-delay: 1.05s; }
-  .roles li:nth-child(3) { animation-delay: 1.2s; }
+  .roles li:nth-child(1) { animation-delay: calc(var(--d, 0s) + .9s); }
+  .roles li:nth-child(2) { animation-delay: calc(var(--d, 0s) + 1.05s); }
+  .roles li:nth-child(3) { animation-delay: calc(var(--d, 0s) + 1.2s); }
+
+  /* ---------- Logo intro (first visit per browser session) ---------- */
+  .intro { display: none; }
+  html.intro-on { --d: 1.55s; }
+  html.intro-on .intro { display: flex; position: fixed; inset: 0; z-index: 1000; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 18px; pointer-events: none; animation: lift .75s cubic-bezier(.7,0,.2,1) 1.45s forwards; }
+  .intro svg { width: 92px; height: 92px; overflow: visible; }
+  .intro path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s cubic-bezier(.6,0,.3,1) forwards; }
+  .intro path:nth-child(2) { animation-delay: .18s; }
+  .intro path:nth-child(3) { animation-delay: .34s; }
+  .intro path:nth-child(4) { animation-delay: .62s; animation-duration: .45s; }
+  .intro .intro-name { font-size: 14px; letter-spacing: .22em; text-transform: uppercase; opacity: 0; animation: fadeIn .6s ease .8s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) {
     body > header, .hero img, .hero h1 span, .roles li { animation: none; }
   }
@@ -220,8 +233,24 @@
     .brand span { display: none; }
   }
 </style>
+  <script>
+    (function () {
+      var h = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var force = /[?&]intro\b/.test(location.search);
+      try {
+        if (!force && sessionStorage.getItem('af-intro')) return;
+        sessionStorage.setItem('af-intro', '1');
+      } catch (e) {}
+      h.classList.add('intro-on');
+    })();
+  </script>
 </head>
 <body>
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 64 64"><path pathLength="1" d="M6 58L32 8L58 58"/><path pathLength="1" d="M17 58L32 29L47 58"/><path pathLength="1" d="M28 58L32 50L36 58"/><path pathLength="1" d="M18 42H46"/></svg>
+  <span class="intro-name">Archibald Forrest</span>
+</div>
 
 <!--
   =====================================================================
@@ -262,34 +291,38 @@
 <section id="work">
   <div class="label"><span>Selected Work</span><span>01</span></div>
   <div class="work-grid">
-    <a href="projects/position.html"><figure>
-      <div class="slot" data-file="images/work-1.jpg"><img src="images/work-1.jpg" alt="" onerror="this.remove()"></div>
-      <figcaption>Position <span>Soft Goods</span></figcaption>
+    <a href="projects/ultralight-done-right.html"><figure>
+      <div class="slot" data-file="images/work-3.jpg"><img src="images/work-3.jpg" alt="" onerror="this.remove()"></div>
+      <figcaption>Ultralight Done Right <span>Soft Goods</span></figcaption>
+    </figure></a>
+    <a href="projects/oliver-pond-denim.html"><figure>
+      <div class="slot" data-file="images/work-5.jpg"><img src="images/work-5.jpg" alt="" onerror="this.remove()"></div>
+      <figcaption>Oliver Pond Denim <span>Soft Goods</span></figcaption>
     </figure></a>
     <a href="projects/powder-to-purpose.html"><figure>
       <div class="slot" data-file="images/work-2.jpg"><img src="images/work-2.jpg" alt="" onerror="this.remove()"></div>
       <figcaption>Powder to Purpose <span>Industrial Design</span></figcaption>
     </figure></a>
-    <a href="projects/ultralight-done-right.html"><figure>
-      <div class="slot" data-file="images/work-3.jpg"><img src="images/work-3.jpg" alt="" onerror="this.remove()"></div>
-      <figcaption>Ultralight Done Right <span>Soft Goods</span></figcaption>
-    </figure></a>
-    <a href="projects/mtn-project-app-redesign.html"><figure>
-      <div class="slot" data-file="images/work-4.jpg"><img src="images/work-4.jpg" alt="" onerror="this.remove()"></div>
-      <figcaption>MTN Project App Redesign <span>UX/UI</span></figcaption>
-    </figure></a>
-    <a href="projects/oliver-pond-denim.html"><figure>
-      <div class="slot" data-file="images/work-5.jpg"><img src="images/work-5.jpg" alt="" onerror="this.remove()"></div>
-      <figcaption>Oliver Pond Denim <span>Product Development</span></figcaption>
-    </figure></a>
-    <a href="projects/what-does-it-mean-to-sit.html"><figure>
-      <div class="slot" data-file="images/work-6.jpg"><img src="images/work-6.jpg" alt="" onerror="this.remove()"></div>
-      <figcaption>What Does it Mean To Sit? <span>Experience Design</span></figcaption>
+    <a href="projects/position.html"><figure>
+      <div class="slot" data-file="images/work-1.jpg"><img src="images/work-1.jpg" alt="" onerror="this.remove()"></div>
+      <figcaption>Position <span>Soft Goods</span></figcaption>
     </figure></a>
     <a href="projects/kitchen-timer-redesign.html"><figure>
       <div class="slot" data-file="images/work-7.jpg"><img src="images/work-7.jpg" alt="" onerror="this.remove()"></div>
       <figcaption>Kitchen Timer Redesign <span>Sketching</span></figcaption>
     </figure></a>
+    <a href="projects/mtn-project-app-redesign.html"><figure>
+      <div class="slot" data-file="images/work-4.jpg"><img src="images/work-4.jpg" alt="" onerror="this.remove()"></div>
+      <figcaption>MTN Project App Redesign <span>UX/UI</span></figcaption>
+    </figure></a>
+    <!-- HIDDEN PROJECT: What Does It Mean to Sit?
+         To bring it back, delete the lone <!- - and - -> lines wrapping the card just below (without the spaces). -->
+    <!--
+    <a href="projects/what-does-it-mean-to-sit.html"><figure>
+      <div class="slot" data-file="images/work-6.jpg"><img src="images/work-6.jpg" alt="" onerror="this.remove()"></div>
+      <figcaption>What Does it Mean To Sit? <span>Experience Design</span></figcaption>
+    </figure></a>
+    -->
   </div>
 </section>
 
@@ -297,12 +330,16 @@
   <div class="label"><span>Skillset</span><span>02</span></div>
   <div class="skill-list">
     <div class="skill">
+      <h3>Soft Goods Design</h3>
+      <p>Patternmaking, sewing, and material selection for packs and apparel, carried from first sketch through sewn prototype and tech pack.</p>
+    </div>
+    <div class="skill">
       <h3>Product Development</h3>
       <p>Designing with production in mind to reduce costs, streamline assembly, and move from prototype to market without compromising quality.</p>
     </div>
     <div class="skill">
-      <h3>Visual Strategy</h3>
-      <p>Purposeful visual systems that communicate clearly and stay cohesive across products, graphics, and digital platforms.</p>
+      <h3>Sketching &amp; Visualization</h3>
+      <p>Hand sketching, marker renderings, and technical flats that communicate form, function, and construction from early ideation to final presentation.</p>
     </div>
     <div class="skill">
       <h3>Rapid Prototyping</h3>
@@ -313,12 +350,8 @@
       <p>Designing around comfort, accessibility, and usability so products feel intuitive, safe, and enjoyable to use.</p>
     </div>
     <div class="skill">
-      <h3>User Experience Research</h3>
-      <p>Interviews, observation, and usability testing to understand people's needs and inform better design decisions.</p>
-    </div>
-    <div class="skill">
-      <h3>Brand Strategy</h3>
-      <p>Brand systems that align a company's mission, values, and visual identity to build trust and lasting connections.</p>
+      <h3>Materials &amp; Technical Documentation</h3>
+      <p>Exploring and testing materials, then documenting every detail through tech packs, specs, and construction callouts that manufacturers can build from.</p>
     </div>
   </div>
 </section>
@@ -457,7 +490,7 @@
   <div class="cv-block">
     <h3>Skills</h3>
     <div class="tags">
-      <span>Patternmaking</span><span>Sewing &amp; Sewn Prototyping</span><span>Sketching</span><span>3D Modeling</span><span>Rapid Prototyping</span><span>User Research</span><span>Product Development</span><span>Tech Packs</span><span>Digital Illustration</span><span>Collaboration</span>
+      <span>Patternmaking</span><span>Sewing &amp; Sewn Prototyping</span><span>Sketching</span><span>3D Modeling</span><span>Rapid Prototyping</span><span>User Research</span><span>Product Development</span><span>Tech Packs</span><span>Digital Illustration</span>
     </div>
   </div>
 

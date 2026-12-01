@@ -62,7 +62,9 @@ Every page in `projects/` uses the same template:
 - **Left column (`aside.info`, sticky):** back link, photo counter, title, summary, tags, optional buttons (`.ext-links`), a details table (`.meta`: Year / Role / Tools / Collaborators), the story (Overview / Process / Outcome), and a "Next project" link.
 - **Right column (`main.gallery`):** images, top to bottom.
 
-**Next-project order:** Position → Powder to Purpose → Ultralight Done Right → MTN Project App Redesign → Oliver Pond Denim → What Does It Mean to Sit? → Kitchen Timer Redesign → back to Position.
+**Next-project order** (same as the home grid, ordered for soft goods and product development roles): Ultralight Done Right → Oliver Pond Denim → Powder to Purpose → Position (in progress, so not first) → Kitchen Timer Redesign → MTN Project App Redesign → back to Ultralight Done Right.
+
+**Hidden project:** What Does It Mean to Sit? is taken off the home grid but not deleted. Its card is commented out in `index.html` (search for `HIDDEN PROJECT`), and its page, images and links still work at `projects/what-does-it-mean-to-sit.html`. To restore it, remove the two comment lines around the card and set MTN's "Next project" link back to it.
 
 ### Image "slots"
 ```html
@@ -90,7 +92,8 @@ Every page in `projects/` uses the same template:
 - **Stats:** `.stats` > `.stat` (used for the MTN results).
 
 ### Home page notes
-- **Work grid covers:** `images/work-1.jpg` … `work-7.jpg`, in grid order, cropped or padded to **4:5**. White-background cutouts are centered on a white 4:5 canvas rather than cropped.
+- **Work grid covers:** `images/work-1.jpg` … `work-7.jpg`, cropped or padded to **4:5**. The numbers are fixed per project (work-1 Position, work-2 Powder to Purpose, work-3 Ultralight, work-4 MTN, work-5 Oliver Pond, work-6 Sit, work-7 Kitchen Timer), so reordering the grid means moving the `<a>` cards in `index.html`, not renaming images. White-background cutouts are centered on a white 4:5 canvas rather than cropped.
+- **Logo intro:** on the first visit per browser session, the Topo A draws itself line by line, the name fades in, and the white screen lifts away (about 2 seconds); the hero animation is delayed to play right after. It's skipped on later visits in the same session and for anyone with reduced motion turned on. To show it off on demand, open `www.archibaldforrest.design/?intro`, which always plays it. The code is in `index.html`: search for `Logo intro` (CSS), `af-intro` (the script in `<head>`), and `class="intro"` (the overlay). Timing is controlled by `--d` (hero delay) and the `lift` animation start.
 - **Resume PDF:** "Download PDF" is generated live from the `#resume .cv-block` sections on the home page (`js/resume-pdf.js`). Edit the resume on the page and the PDF updates automatically. The PDF header lists email, phone, Salt Lake City and www.archibaldforrest.design (no social links, at Archie's request).
 - **Contact form:** posts to FormSubmit (`formsubmit.co/Archieforrest2004@gmail.com`). The first submission triggers a confirmation email that Archie has to approve.
 - **Logo:** the "Topo A" mark (geometric version), three nested peaks plus a crossbar. Files: `images/logo.svg` (header, heavier lines tuned for ~30 px), `images/logo-large.svg` (lighter lines for big uses), `images/favicon.svg` (browser tab, switches to white in dark mode), plus `favicon-32.png` and `apple-touch-icon.png` (iPhone home screen).
@@ -158,7 +161,7 @@ To change a word or number, edit the text in `make.py` (testing rounds and resul
 | Ultralight Done Right | ✅ Done (final pack, storytelling, concepts, patterning, zine + tech pack) |
 | MTN Project App Redesign | ✅ Done (mockups, Figma, timeline, competitive analysis, personas, testing) |
 | Oliver Pond Denim | 🟡 Done except the website button link (`href="#"` in `oliver-pond-denim.html`) |
-| What Does It Mean to Sit? | ✅ Done (hybrid maps, observational drawings, deep map, experience collages) |
+| What Does It Mean to Sit? | ✅ Done, but **hidden from the home grid** (page still live by direct link) |
 | Kitchen Timer Redesign | ✅ Done (final rendering, in-hand sketch, original timer, ideation, refinement) |
 
 **Other open items**
