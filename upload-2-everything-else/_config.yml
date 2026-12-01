@@ -1,3 +1,0 @@
-# Keep the handoff guide off the live site (folders starting with _ are skipped automatically)
-exclude:
-  - PORTFOLIO-GUIDE.md
