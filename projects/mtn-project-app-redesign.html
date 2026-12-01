@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTN Project App Redesign — Archibald Forrest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<!--
+  =====================================================================
+  PROJECT PAGE: MTN Project App Redesign
+  Photos go in the folder  images/mtn-project-app-redesign/  named 1.jpg, 2.jpg, 3.jpg …
+  They show in that order in the scrolling column on the right.
+  To add a photo, copy a <figure>…</figure> line and change the number.
+  To add a caption, put text in the <figcaption></figcaption>.
+  =====================================================================
+-->
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="af-mark" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" style="fill:none;stroke:currentColor;stroke-width:5"/>
+    <path d="M30 76 L50 27 M48 29 H75 M37 56 H70 M53 32 L59 76" style="fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+  </symbol>
+</svg>
+
+<header>
+  <a class="brand" href="../index.html"><svg><use href="#af-mark"/></svg><span>Archibald Forrest</span></a>
+  <nav>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#resume">Resume</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="split">
+  <aside class="info">
+    <div class="info-top">
+      <a href="../index.html#work">← All work</a>
+      <span class="count"><span id="cur">01</span> / <span id="tot">08</span></span>
+    </div>
+
+    <h1>MTN Project App Redesign</h1>
+      <!-- EDIT: replace the placeholder text below -->
+    <p class="summary">Write one sentence that sums up the project: what it is and the problem it solves.</p>
+    <div class="tags"><span>UX/UI</span></div>
+
+    <div class="meta">
+        <div><span>Year</span><p>Year</p></div>
+        <div><span>Role</span><p>Your role</p></div>
+        <div><span>Tools</span><p>Tools, materials</p></div>
+    </div>
+
+    <div class="story">
+        <h2>Overview</h2>
+        <p>What was the brief or problem? Who is it for, and why does it matter?</p>
+        <h2>Process</h2>
+        <p>How did you get there? Research, sketches, patterns, prototypes, testing, and what you learned.</p>
+        <h2>Outcome</h2>
+        <p>What did you make, and how did it turn out?</p>
+    </div>
+
+    <div class="next">
+      <a href="oliver-pond-denim.html"><span>Next project</span><b>Oliver Pond Denim →</b></a>
+    </div>
+  </aside>
+
+  <main class="gallery">
+    <figure><div class="slot wide" data-file="images/mtn-project-app-redesign/1.jpg"><img src="../images/mtn-project-app-redesign/1.jpg" alt="" onerror="this.remove()"></div><figcaption></figcaption></figure>
+    <figure><div class="slot tall" data-file="images/mtn-project-app-redesign/2.jpg"><img src="../images/mtn-project-app-redesign/2.jpg" alt="" onerror="this.remove()"></div><figcaption></figcaption></figure>
+    <figure class="duo"><div class="slot" data-file="images/mtn-project-app-redesign/3.jpg"><img src="../images/mtn-project-app-redesign/3.jpg" alt="" onerror="this.remove()"></div><div class="slot" data-file="images/mtn-project-app-redesign/4.jpg"><img src="../images/mtn-project-app-redesign/4.jpg" alt="" onerror="this.remove()"></div></figure>
+    <figure><div class="slot" data-file="images/mtn-project-app-redesign/5.jpg"><img src="../images/mtn-project-app-redesign/5.jpg" alt="" onerror="this.remove()"></div><figcaption></figcaption></figure>
+    <figure><div class="slot tall" data-file="images/mtn-project-app-redesign/6.jpg"><img src="../images/mtn-project-app-redesign/6.jpg" alt="" onerror="this.remove()"></div><figcaption></figcaption></figure>
+    <figure><div class="slot wide" data-file="images/mtn-project-app-redesign/7.jpg"><img src="../images/mtn-project-app-redesign/7.jpg" alt="" onerror="this.remove()"></div><figcaption></figcaption></figure>
+  </main>
+</div>
+
+<footer>
+  <span>© <span id="yr"></span> Archibald Forrest · Salt Lake City, Utah</span>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/archie-forrest-55804026b/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/archieforrest_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:Archieforrest2004@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Photo counter: shows which photo you're looking at as you scroll
+  const pics = [...document.querySelectorAll('.gallery .slot')];
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('tot').textContent = pad(pics.length);
+  const cur = document.getElementById('cur');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) cur.textContent = pad(pics.indexOf(e.target) + 1);
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  pics.forEach(p => io.observe(p));
+</script>
+</body>
+</html>
