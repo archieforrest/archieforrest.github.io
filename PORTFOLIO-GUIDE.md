@@ -88,7 +88,7 @@ Every page in `projects/` uses the same template:
 - **Booklets / PDFs:** `.booklets` > `figure.booklet` with `data-pdf` and `data-title`. On desktop they open in a full-screen reader; on phones they open in a new tab. For one landscape document, use `class="booklets single"` with `class="booklet landscape"`. Copy the reader HTML and script from `powder-to-purpose.html` if a page doesn't have them yet.
 - **Video:** see `position.html` (`sewing.mp4`). It autoplays muted and loops, and shows controls if autoplay is blocked.
 - **Figma prototype:** set `FIGMA_URL` near the bottom of `mtn-project-app-redesign.html`.
-- **3D model:** `powder-to-purpose.html` has a `<model-viewer>` that loads `models/powder-to-purpose/chair.glb` (exported from Rhino as glTF Binary). It shows a placeholder until the file exists.
+- **3D model:** `powder-to-purpose.html` has a `<model-viewer>` that loads `models/powder-to-purpose/chair.glb` (exported from Rhino as glTF Binary). It shows a placeholder until the file exists. The live chair.glb was simplified (about 944k → 387k triangles), quantized (no meshopt or Draco, so no extra decoder is needed) and given a matte medium-grey material (baseColor 0.12), because Rhino's export came out pure black metal and showed no shading. Keep new models under about 10 MB.
 - **Stats:** `.stats` > `.stat` (used for the MTN results).
 
 ### Home page notes
@@ -146,7 +146,7 @@ To change a word or number, edit the text in `make.py` (testing rounds and resul
 
 - LinkedIn: https://www.linkedin.com/in/archie-forrest-55804026b/
 - Instagram: https://www.instagram.com/archieforrest_/
-- Position: https://www.instagram.com/positionclimbing/ · https://positionclimbing.com/password
+- Position: https://www.instagram.com/positionclimbing/ · https://positionclimbing.com/password (the password page is intentional; leave it)
 - Oliver Pond: https://www.instagram.com/oliverpondny/ · https://oliverpond.com
 - MTN Figma prototype: set in `FIGMA_URL`
 
@@ -157,7 +157,7 @@ To change a word or number, edit the text in `make.py` (testing rounds and resul
 | Project | Status |
 |---|---|
 | Position | ✅ Done (photos, posters, sewing video, links) |
-| Powder to Purpose | ✅ Done. Waiting on the 3D model file (`models/powder-to-purpose/chair.glb`) |
+| Powder to Purpose | ✅ Done (including 3D model) |
 | Ultralight Done Right | ✅ Done (final pack, storytelling, concepts, patterning, zine + tech pack) |
 | MTN Project App Redesign | ✅ Done (mockups, Figma, timeline, competitive analysis, personas, testing) |
 | Oliver Pond Denim | ✅ Done |
