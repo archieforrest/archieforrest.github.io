@@ -115,14 +115,15 @@
   .edu-item span { color: var(--muted); }
 
   /* Hobbies: full-width band of photos with the line set large on top */
-  .hobbies { position: relative; margin: 110px calc(var(--pad) * -1) 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr; height: clamp(320px, 38vw, 520px); }
-  .hobbies .slot + .slot { border-left: 2px solid var(--bg); }
-  .hobbies::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); }
-  .hobbies p {
-    position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(24px, 3vw, 40px);
-    color: #fff; font-size: clamp(26px, 3.4vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; max-width: 18ch;
-  }
+  /* Outdoors section: text on the left, photo grid on the right */
+  .hobbies { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(32px, 5vw, 88px); margin-top: 110px; padding-top: 48px; border-top: 1px solid var(--line); align-items: start; }
+  .hobbies-text { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 110px; }
+  .hobbies-text h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+  .hobbies-text p { font-size: 16px; line-height: 1.5; max-width: 46ch; }
+  .hobbies-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 270px 360px; gap: 8px; }
+  .hobbies-grid .slot { height: 100%; }
+  .hobbies-grid .slot:first-child { grid-row: 1 / 3; }
+  .hobbies-grid .slot:first-child img { object-position: 64% center; }
 
   /* ---------- Resume ---------- */
   .resume { padding-bottom: 140px; }
@@ -223,8 +224,10 @@
     .cv-block { grid-template-columns: 1fr; gap: 14px; }
     .about-main .portrait { max-width: 420px; }
     .about-details { grid-template-columns: 1fr; }
-    .hobbies { grid-template-columns: 1fr 1fr; height: 360px; }
-    .hobbies .slot:nth-of-type(2) { display: none; }
+    .hobbies { grid-template-columns: 1fr; margin-top: 80px; }
+    .hobbies-text { position: static; }
+    .hobbies-grid { grid-template-rows: 200px 280px; }
+    .hobbies-grid .slot:first-child img { object-position: 68% center; }
   }
   @media (max-width: 520px) {
     .roles { font-size: 12.5px; flex-wrap: nowrap; white-space: nowrap; }
@@ -339,7 +342,7 @@
     </div>
     <div class="skill">
       <h3>Sketching &amp; Visualization</h3>
-      <p>Hand sketching, marker renderings, and technical flats that communicate form, function, and construction from early ideation to final presentation.</p>
+      <p>Hand sketching and technical flats that communicate form, function, and construction from early ideation to final presentation.</p>
     </div>
     <div class="skill">
       <h3>Rapid Prototyping</h3>
@@ -347,7 +350,7 @@
     </div>
     <div class="skill">
       <h3>Ergonomics &amp; Human Factors</h3>
-      <p>Designing around comfort, accessibility, and usability so products feel intuitive, safe, and enjoyable to use.</p>
+      <p>Designing around accessibility and usability so products feel intuitive and enjoyable to use.</p>
     </div>
     <div class="skill">
       <h3>Materials &amp; Technical Documentation</h3>
@@ -363,7 +366,7 @@
     <div class="slot portrait" data-file="images/portrait.jpg"><img src="images/portrait.jpg" alt="Archibald Forrest" onerror="this.remove()"></div>
 
     <div class="about-text">
-      <h2>I'm an industrial designer with a focus in soft goods and product development, bringing ideas to life from initial thoughts through manufacturing.</h2>
+      <h2>I'm an industrial designer with a focus on soft goods and product development, bringing ideas to life from initial thoughts through manufacturing.</h2>
 
       <div class="about-details">
         <div>
@@ -380,12 +383,19 @@
     </div>
   </div>
 
-  <!-- Hobbies band: photos go in images/hobby-1.jpg … hobby-3.jpg -->
+  <!-- Outdoors section: text left, photos right (images/hobby-1.jpg … hobby-3.jpg).
+       hobby-1 is the tall photo; hobby-2 sits top right, hobby-3 bottom right. -->
   <div class="hobbies">
-    <div class="slot" data-file="images/hobby-1.jpg"><img src="images/hobby-1.jpg" alt="Rock climbing above a forested canyon" style="object-position: 68% center" onerror="this.remove()"></div>
-    <div class="slot" data-file="images/hobby-2.jpg"><img src="images/hobby-2.jpg" alt="Skinning uphill through snowy trees" style="object-position: center 55%" onerror="this.remove()"></div>
-    <div class="slot" data-file="images/hobby-3.jpg"><img src="images/hobby-3.jpg" alt="High-fiving at the finish of a 50K trail race" style="object-position: 40% 30%" onerror="this.remove()"></div>
-    <p>Outside of design: trail running, climbing, and backcountry skiing.</p>
+    <div class="hobbies-text">
+      <span class="mini-label">Shaped by the outdoors</span>
+      <h3>&ldquo;The best designs are the ones so dependable that you can stop thinking about them.&rdquo;</h3>
+      <p>My pastimes of trail running, climbing, and backcountry skiing often mean relying on my gear for long days in variable conditions. When equipment has to work for hours through heat, cold, wind, and rain, small details cease to be small. A seam that rubs or a buckle too small to operate with gloves on becomes a real problem. Experiences like these shape how I design: I pay close attention to how different materials wear and hold up to the elements, and I think about usability in the conditions a product will actually face.</p>
+    </div>
+    <div class="hobbies-grid">
+      <div class="slot" data-file="images/hobby-1.jpg"><img src="images/hobby-1.jpg" alt="Rock climbing above a forested canyon" onerror="this.remove()"></div>
+      <div class="slot" data-file="images/hobby-2.jpg"><img src="images/hobby-2.jpg" alt="Skinning uphill through snowy trees" style="object-position: center 55%" onerror="this.remove()"></div>
+      <div class="slot" data-file="images/hobby-3.jpg"><img src="images/hobby-3.jpg" alt="High-fiving at the finish of a 50K trail race" style="object-position: 40% top" onerror="this.remove()"></div>
+    </div>
   </div>
 </section>
 

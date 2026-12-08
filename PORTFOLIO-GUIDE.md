@@ -22,7 +22,7 @@ js/
   resume-pdf.js            Builds the "Download PDF" resume from the home page
 images/
   hero.jpg, portrait.jpg   Home page photos
-  hobby-1..3.jpg           "Outside of design" band in About
+  hobby-1..3.jpg           "Shaped by the outdoors" section in About (1 = tall left photo, 2 = top right, 3 = bottom right)
   work-1..7.jpg            Home page project covers (4:5, in grid order)
   <project-slug>/          Gallery images for each project: 1.jpg, 2.jpg ...
 docs/<project-slug>/       PDFs (booklets, tech packs)
@@ -41,7 +41,7 @@ GitHub Pages skips any folder whose name starts with `_`, so `_source/` never ap
 **Look**
 - Minimal, true black and white: `--bg:#fff`, `--ink:#000`, `--muted:#6b6b6b`, `--line:rgba(0,0,0,.12)`.
 - Font stack: `"Helvetica Neue", Helvetica, "Inter Tight", Arial`. Apple devices show Helvetica; other devices fall back to Inter Tight.
-- The home hero photo is black and white, with a dark fade so the white text stays readable. Hobby photos are full bleed (edge to edge). Archie chose this on purpose.
+- The home hero photo is black and white, with a dark fade so the white text stays readable. Archie chose this on purpose. The outdoors section (About) is a split layout Archie picked: text on the left (headline is his pull quote), photo grid on the right; the running photo row is taller so the high five shows.
 - Primary buttons are black. (A green "Send message" button was tried and rejected.)
 
 **Writing**
@@ -59,7 +59,7 @@ GitHub Pages skips any folder whose name starts with `_`, so `_source/` never ap
 
 Every page in `projects/` uses the same template:
 
-- **Left column (`aside.info`, sticky):** back link, photo counter, title, summary, tags, optional buttons (`.ext-links`), a details table (`.meta`: Year / Role / Tools / Collaborators), the story (Overview / Process / Outcome), and a "Next project" link.
+- **Left column (`aside.info`, sticky):** back link, photo counter, title, summary, tags, optional buttons (`.ext-links`), a details table (`.meta`: Year / Course (school projects only, e.g. "Product Studio II, University of Utah") / Role / Tools / Collaborators), the story (Overview / Inspiration / Process / Outcome), and a "Next project" link.
 - **Right column (`main.gallery`):** images, top to bottom.
 
 **Next-project order** (same as the home grid, ordered for soft goods and product development roles): Ultralight Done Right → Oliver Pond Denim → Powder to Purpose → Position (in progress, so not first) → Kitchen Timer Redesign → MTN Project App Redesign → back to Ultralight Done Right.
