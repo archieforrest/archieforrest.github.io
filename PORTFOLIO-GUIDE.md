@@ -41,7 +41,7 @@ GitHub Pages skips any folder whose name starts with `_`, so `_source/` never ap
 **Look**
 - Minimal, true black and white: `--bg:#fff`, `--ink:#000`, `--muted:#6b6b6b`, `--line:rgba(0,0,0,.12)`.
 - Font stack: `"Helvetica Neue", Helvetica, "Inter Tight", Arial`. Apple devices show Helvetica; other devices fall back to Inter Tight.
-- The home hero photo is black and white, with a dark fade so the white text stays readable. Archie chose this on purpose. The outdoors section (About) is a split layout Archie picked: text on the left (headline is his pull quote), photo grid on the right; the running photo row is taller so the high five shows.
+- The home hero photo is black and white, with a dark fade so the white text stays readable. Archie chose this on purpose. The outdoors section (About) is a split layout Archie picked: text on the left (headline is a pull quote from his text), photo grid on the right; the running photo row is taller so the high five shows.
 - Primary buttons are black. (A green "Send message" button was tried and rejected.)
 
 **Writing**
